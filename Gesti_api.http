@@ -1,0 +1,11 @@
+@Gesti_api_HostAddress = http://localhost:5237
+
+GET {{Gesti_api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Gesti_api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
