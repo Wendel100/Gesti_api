@@ -8,7 +8,7 @@ namespace Gesti_api.Services
         List<Usuario> GetAll();
         List<Usuario> ListPorNome(string nome);
         Usuario ListPorId(int id);
-        Usuario Delete(Usuario usuario);
+        Usuario Delete(int id);
         Usuario Edit(Usuario usuario);
         Usuario GetById(int id);
     }

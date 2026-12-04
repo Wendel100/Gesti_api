@@ -1,27 +1,33 @@
 using Gesti_api.Db;
 using Gesti_api.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IGestiService, GestiService>();
 builder.Services.AddDbContext<BancoContext>(Options =>
 Options.UseSqlServer(
     builder.Configuration.GetConnectionString("conexao")
 )
 );
-
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
+app.UseSwagger();
 
-app.UseHttpsRedirection();
-
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Gesti_aPI V1.0.4");
+    c.RoutePrefix = string.Empty;
+});
+app.MapControllers();
+app.UseCors("AllowReact");
 app.Run();

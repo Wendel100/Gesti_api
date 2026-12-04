@@ -19,9 +19,9 @@ namespace Gesti_api.Services
             return usuario;
         }
 
-        public Usuario Delete(Usuario usuario)
+        public Usuario Delete(int id)
         {
-             var usuarioExistente = _bancoContext.Users.Find(usuario.Id);
+             var usuarioExistente = _bancoContext.Users.Find(id);
             if (usuarioExistente != null)
             {
                 _bancoContext.Users.Remove(usuarioExistente);
@@ -45,22 +45,26 @@ namespace Gesti_api.Services
         }
         public List<Usuario> GetAll()
         {
-            throw new NotImplementedException();
+            return _bancoContext.Users.ToList();
         }
 
         public Usuario GetById(int id)
         {
-            throw new NotImplementedException();
+            return _bancoContext.Users.FirstOrDefault(u => u.Id == id);
         }
 
         public Usuario ListPorId(int id)
         {
-            throw new NotImplementedException();
+            return _bancoContext.Users.FirstOrDefault(x => x.Id == id);
         }
 
         public List<Usuario> ListPorNome(string nome)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrEmpty(nome))
+            {
+                return _bancoContext.Users.ToList();
+            }
+            return _bancoContext.Users.Where(u => u.Nome.ToLower().Contains(nome.ToLower())).ToList();
         }
     }
 }
