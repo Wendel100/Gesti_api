@@ -6,22 +6,20 @@ namespace Gesti_api.Model
         {
 
         }
-        public Usuario(int id, string nome, string setor, string modelo, string serie, DateTime dateTime)
+        public Usuario(int id, string nome, string telefone , string email, DateTime dateTime)
         {
-            Id = id;
+            Cod_Usuario = id;
             Nome = nome;
-            Setor = setor;
-            Modelo = modelo;
-            Serie = serie;
+            Telefone = telefone;
+            Email = email;
             DataTime = dateTime;
         }
-
-        public int Id { get; set; }
+        public int Cod_Usuario { get; set; }
         public string? Nome { get; set; }
+        public string? Telefone { get; set; }
+        public string? Email { get; set; }
         public string? Setor { get; set; }
-        public string? Modelo { get; set; }
-        public string? Serie { get; set; }
         public DateTime DataTime { get; set; } = DateTime.Now;
-
+        public Equipamentos? Equipamento { get; set; }
     }
     }
