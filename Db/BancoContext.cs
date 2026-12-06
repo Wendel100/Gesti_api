@@ -6,7 +6,9 @@ namespace Gesti_api.Db
     public class BancoContext(DbContextOptions<BancoContext> options)
         : DbContext(options)
     {
-        public DbSet<Usuario> Users { get; set; }
-        public DbSet<Equipamentos> Equipamentos { get; set; }
+        public DbSet<Usuario> Usuario { get; set; }
+        public DbSet<Equipamentos> Equipamento { get; set; }
+        public DbSet<EquipamentoDisponivel> EquipamentoDisponivel { get; set; }
+        public DbSet<Emprestimos> Emprestimo { get; set; }
     }
 }
