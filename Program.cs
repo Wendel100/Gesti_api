@@ -9,6 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IGestiService, GestiService>();
+builder.Services.AddScoped<IEmprestimoService, EmprestimoService>();
 builder.Services.AddDbContext<BancoContext>(Options =>
 Options.UseSqlServer(
     builder.Configuration.GetConnectionString("conexao")

@@ -36,7 +36,6 @@ namespace Gesti_api.Controller
             List<Usuario> users = _service.GetAll();
             return Ok(users);
         }
-
         [HttpPost("add")]
         public IActionResult ToAdd([FromBody] Usuario users)
         {

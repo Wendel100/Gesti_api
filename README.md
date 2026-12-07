@@ -7,3 +7,5 @@ Api do projeto de gerenciamento de Ti, no qual o backend esta sendo aperfeiçoad
 #adicao de duas classes, Equipamento disponivel, e Emprestimos
 #Mudancas na classe Usuario
 #versao atual 1.0.5
+#adcao de classe emprestimos, emprestimohiarorico + services
+##versao atual 1.0.7

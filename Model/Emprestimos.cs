@@ -1,15 +1,16 @@
-namespace Gesti_api.Model
+using System.ComponentModel.DataAnnotations;
+using Gesti_api.Model;
+
+public class Emprestimos
 {
-    public class Emprestimos
-    {
-        public int Cod_Emprestimo { get; set; }
+    [Key]
+    public int Cod_Emprestimo { get; set; }
         public string? Nome { get; set; }
         public string? Telefone { get; set; }
         public string? Endereco { get; set; }
          public string? Setor { get; set; }
-        public DateTime DataTime { get; set; } = DateTime.Now;
+        public DateTime DataEmprestimo { get; set; } = DateTime.Now;
+        public DateTime? DataDevolucao { get; set; }
         // Relação com o equipamento disponivel
-        public int Cod_EquipDisp { get; set; }
         public EquipamentoDisponivel? EquipamentoDisp { get; set; }
     }
-}

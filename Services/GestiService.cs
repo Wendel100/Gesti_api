@@ -1,5 +1,6 @@
 using Gesti_api.Db;
 using Gesti_api.Model;
+using Microsoft.EntityFrameworkCore;
 
 namespace Gesti_api.Services
 {
@@ -18,7 +19,6 @@ namespace Gesti_api.Services
             _bancoContext.SaveChanges();
             return usuario;
         }
-
         public Usuario Delete(int id)
         {
              var usuarioExistente = _bancoContext.Users.Find(id);
@@ -33,11 +33,11 @@ namespace Gesti_api.Services
 
         public Usuario Edit(Usuario usuario)
         {
-            Usuario user = ListPorId(usuario.Id);
+            Usuario user = ListPorId(usuario.Cod_Usuario);
             user.Nome = usuario.Nome;
+            user.Telefone = usuario.Telefone;
+            user.Email = usuario.Email;
             user.Setor = usuario.Setor;
-            user.Modelo = usuario.Modelo;
-            user.Serie = usuario.Serie;
 
             _bancoContext.Users.Update(user);
             _bancoContext.SaveChanges();
@@ -45,17 +45,19 @@ namespace Gesti_api.Services
         }
         public List<Usuario> GetAll()
         {
-            return _bancoContext.Users.ToList();
+            return _bancoContext.Users
+        .Include(u => u.Equipamento)
+        .ToList();
+}
+
+        public Usuario? GetById(int id)
+        {
+            return _bancoContext.Users.FirstOrDefault(u => u.Cod_Usuario == id);
         }
 
-        public Usuario GetById(int id)
+        public Usuario? ListPorId(int id)
         {
-            return _bancoContext.Users.FirstOrDefault(u => u.Id == id);
-        }
-
-        public Usuario ListPorId(int id)
-        {
-            return _bancoContext.Users.FirstOrDefault(x => x.Id == id);
+            return _bancoContext.Users.FirstOrDefault(x => x.Cod_Usuario == id);
         }
 
         public List<Usuario> ListPorNome(string nome)
