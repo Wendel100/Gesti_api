@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Gesti_api.Model;
 
-public class Emprestimos
+public class Emprestimos : Equipamentos
 {
     [Key]
     public int Cod_Emprestimo { get; set; }

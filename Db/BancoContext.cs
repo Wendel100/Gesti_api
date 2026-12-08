@@ -10,5 +10,7 @@ namespace Gesti_api.Db
         public DbSet<Equipamentos> Equipamento { get; set; }
         public DbSet<EquipamentoDisponivel> EquipamentoDisponivel { get; set; }
         public DbSet<Emprestimos> Emprestimo { get; set; }
+
+        public DbSet<HistoricoEmprestimo> EmprestimoHistoricos { get; set; }
     }
 }
