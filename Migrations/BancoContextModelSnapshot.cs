@@ -16,7 +16,7 @@ partial class BancoContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206231923_Gesti";
+    public override string LastMigrationId => "20261210235154_gestidb";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -48,6 +48,9 @@ partial class BancoContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<string>("Nome")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Serie")
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Setor")
@@ -102,6 +105,40 @@ partial class BancoContextModelSnapshot : ModelSnapshot
                 b.HasKey("Cod_Equip");
 
                 b.ToTable("Equipamento");
+            });
+
+        modelBuilder.Entity("Gesti_api.Model.HistoricoEmprestimo", b =>
+            {
+                var cod_Historico = b.Property<int>("Cod_Historico")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(cod_Historico);
+
+                b.Property<DateTime?>("DataDevolucao")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("DataEmprestimo")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Endereco")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Nome")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Serie")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Setor")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Telefone")
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Cod_Historico");
+
+                b.ToTable("EmprestimoHistoricos");
             });
 
         modelBuilder.Entity("Gesti_api.Model.Usuario", b =>

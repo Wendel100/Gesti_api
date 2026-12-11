@@ -1,41 +1,23 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Gesti_api.Db;
 using Gesti_api.Model;
 
 namespace Gesti_api.Services
 {
     public class EquipamentoService : IEquipamentoService
     {
-        public EquipamentoDisponivel AddPorItem(EquipamentoDisponivel equipamento)
-        {
-            throw new NotImplementedException();
-        }
+        readonly BancoContext _bancoContext;
 
-        public EquipamentoDisponivel DeleteItem(EquipamentoDisponivel equipamento)
+        public EquipamentoService(BancoContext bancoContext)
         {
-            throw new NotImplementedException();
+            _bancoContext = bancoContext;
         }
-
-        public EquipamentoDisponivel GetByIdItem(int id)
+        public List<EquipamentoDisponivel> GetEquipamentoPorSerie(string serie)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrEmpty(serie))
+            {
+                return _bancoContext.EquipamentoDisponivel.ToList();
+            }
+            return _bancoContext.EquipamentoDisponivel.Where(u => u.Serie.ToLower().Contains(serie.ToLower())).ToList();
         }
-
-        public EquipamentoDisponivel GetEquipamentoPorSerie(string serie)
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<Equipamentos> ItemAll()
-        {
-            throw new NotImplementedException();
-        }
-
-        public void UpdateEquipamento(EquipamentoDisponivel equipamento)
-        {
-            throw new NotImplementedException();
         }
     }
-}

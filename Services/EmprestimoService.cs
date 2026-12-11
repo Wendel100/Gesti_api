@@ -79,7 +79,7 @@ public class EmprestimoService : IEmprestimoService
 
         public List<HistoricoEmprestimo> GetHistorico()
         {
-            throw new NotImplementedException();
+            return _bancoContext.EmprestimoHistoricos.ToList();
         }
 
         public void SaveHistorico(Emprestimos emprestimo)

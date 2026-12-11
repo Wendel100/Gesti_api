@@ -6,11 +6,30 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Gesti_api.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206231923_Gesti : Migration
+public partial class _20261210235154_gestidb : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.CreateTable(
+            name: "EmprestimoHistoricos",
+            columns: table => new
+            {
+                Cod_Historico = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                Nome = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                Serie = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                Telefone = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                Endereco = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                Setor = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                DataEmprestimo = table.Column<DateTime>(type: "datetime2", nullable: false),
+                DataDevolucao = table.Column<DateTime>(type: "datetime2", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_EmprestimoHistoricos", x => x.Cod_Historico);
+            });
+
         migrationBuilder.CreateTable(
             name: "Equipamento",
             columns: table => new
@@ -70,6 +89,7 @@ public partial class _20261206231923_Gesti : Migration
                 Cod_Emprestimo = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Nome = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                Serie = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 Telefone = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 Endereco = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 Setor = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -103,6 +123,9 @@ public partial class _20261206231923_Gesti : Migration
     {
         migrationBuilder.DropTable(
             name: "Emprestimo");
+
+        migrationBuilder.DropTable(
+            name: "EmprestimoHistoricos");
 
         migrationBuilder.DropTable(
             name: "Users");

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Gesti_api.Migrations;
 
 [DbContext(typeof(BancoContext))]
-[Migration("20261206231923_Gesti")]
-partial class _20261206231923_Gesti
+[Migration("20261210235154_gestidb")]
+partial class _20261210235154_gestidb
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -46,6 +46,9 @@ partial class _20261206231923_Gesti
                     .HasColumnType("int");
 
                 b.Property<string>("Nome")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Serie")
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Setor")
@@ -100,6 +103,40 @@ partial class _20261206231923_Gesti
                 b.HasKey("Cod_Equip");
 
                 b.ToTable("Equipamento");
+            });
+
+        modelBuilder.Entity("Gesti_api.Model.HistoricoEmprestimo", b =>
+            {
+                var cod_Historico = b.Property<int>("Cod_Historico")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(cod_Historico);
+
+                b.Property<DateTime?>("DataDevolucao")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("DataEmprestimo")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Endereco")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Nome")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Serie")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Setor")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Telefone")
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Cod_Historico");
+
+                b.ToTable("EmprestimoHistoricos");
             });
 
         modelBuilder.Entity("Gesti_api.Model.Usuario", b =>
