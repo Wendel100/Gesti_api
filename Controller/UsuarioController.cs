@@ -5,17 +5,17 @@ using Microsoft.AspNetCore.Mvc;
 namespace Gesti_api.Controller
 {
     [ApiController]
-    [Route("api/gesti")]
-    public class GestiController : ControllerBase
+    [Route("api/usuario")]
+    public class UsuarioController : ControllerBase
     {
         private readonly IGestiService _service;
 
-        public GestiController(IGestiService service)
+        public UsuarioController(IGestiService service)
         {
             _service = service;
         }
            [HttpGet("user/{id}")]
-        public IActionResult GetId(int id)
+        public IActionResult UsuarioId(int id)
         {
             var user = _service.ListPorId(id);
             if (user == null)
@@ -31,20 +31,20 @@ namespace Gesti_api.Controller
         // }
 
         [HttpGet("all")]
-        public IActionResult GetAll()
+        public IActionResult TodosUsuarios()
         {
             List<Usuario> users = _service.GetAll();
             return Ok(users);
         }
         [HttpPost("add")]
-        public IActionResult ToAdd([FromBody] Usuario users)
+        public IActionResult AddUsuarios([FromBody] Usuario users)
         {
             _service.Add(users);
             return Ok($" Usuario adicionado com sucesso: {users.Nome}");
         }
 
         [HttpDelete("delete/{id}")]
-        public IActionResult Delete(int id)
+        public IActionResult ApagarUsuario(int id)
         {
             _service.Delete(id);
             return Ok($"Usuario apagado: {id}");
